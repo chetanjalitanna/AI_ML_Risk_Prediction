@@ -15,7 +15,7 @@ from sklearn.pipeline import Pipeline
 
 #Import Dataset
 
-df=pd.read_excel("project_management_synthetic.xlsx")
+df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
 
@@ -154,7 +154,7 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #pipeline.fit(X_train,y_train)
 
 #Save the entire trained Pipeline
-joblib.dump(best_pipeline,"model_5_pipeline.pkl")
+joblib.dump(best_pipeline,"../models/model_5_pipeline.pkl")
 
 #Make Predictions
 y_pred = best_pipeline.predict(X_test)

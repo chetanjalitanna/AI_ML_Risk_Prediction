@@ -19,7 +19,7 @@ warnings.filterwarnings('ignore')
 
 #Import Dataset
 
-df=pd.read_excel("project_management_synthetic.xlsx")
+df=pd.read_excel("../data/project_management_synthetic.xlsx")
 
 print("head")
 print(df.head())
@@ -162,7 +162,7 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #joblib.dump(pipeline, "model_3_pipeline.pkl")
 
 #Save the entire trained Pipeline (includes Scaler + encoder +model)
-joblib.dump(best_pipeline,"model_3_pipeline.pkl")
+joblib.dump(best_pipeline,"../models/model_3_pipeline.pkl")
 
 #Making predictions and evaluating
 y_pred = best_pipeline.predict(X_test)

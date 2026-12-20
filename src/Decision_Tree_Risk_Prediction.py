@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import joblib
 
 def importdata():
-    df=pd.read_excel("project_management_synthetic.xlsx")
+    df=pd.read_excel("../data/project_management_synthetic.xlsx")
     #print("Dataset Length: ", len(df))
     #print("Dataset Shape: ", df.shape)
     #print("Dataset Head: \n",df.head())
@@ -214,7 +214,7 @@ if __name__ == "__main__":
     cal_accuracy(y_test,y_pred_entropy)
 
     #Save the best tuned Decision Tree pipeline for Dashboard live Prediction
-    joblib.dump(clf_entropy, "model_2_pipeline.pkl")
+    joblib.dump(clf_entropy, "../models/model_2_pipeline.pkl")
 
                     
     #print(X.columns)
