@@ -10,13 +10,13 @@ st.title("AI-Powered Project Risk Prediction Dashboard")
 
 # Maps display names to: (script_filename, saved_plot_filename, saved_pipeline_filename)
 models = [
-    ("Model 1: Logistic Regression", "01_data_exploration.py", "LogisticRegression_ROC.png", "model_1_pipeline.pkl"),
-    ("Model 2: Decision Tree", "Decision_Tree_Risk_Prediction.py", "DecisionTree_ROC.png", "model_2_pipeline.pkl"),
-    ("Model 3: Random Forest", "Random_Forest_RP.py", "RandomForest_ROC.png", "model_3_pipeline.pkl"),
-    ("Model 4: Gradient Boosting", "Gradient_Boosting_RP.py", "GradientBoosting_ROC.png", "model_4_pipeline.pkl"),
-    ("Model 5: Extra Trees Forest", "ExtraTrees_Forest_RP.py", "ExtraTreesForest_ROC.png", "model_5_pipeline.pkl"),
-    ("Model 6: Hist Gradient Boosting", "Hist_Gradient_Boosting_RP.py", "HistGradientBoosting_ROC.png", "model_6_pipeline.pkl"),
-    ("Model 7: Cat Boost", "CatBoost_RP.py", "CatBoost_ROC.png", "model_7_pipeline.pkl"),
+    ("Model 1: Logistic Regression", "../src/01_data_exploration.py", "LogisticRegression_ROC.png", "../models/model_1_pipeline.pkl"),
+    ("Model 2: Decision Tree", "../src/Decision_Tree_Risk_Prediction.py", "DecisionTree_ROC.png", "../models/model_2_pipeline.pkl"),
+    ("Model 3: Random Forest", "../src/Random_Forest_RP.py", "RandomForest_ROC.png", "../models/model_3_pipeline.pkl"),
+    ("Model 4: Gradient Boosting", "../src/Gradient_Boosting_RP.py", "GradientBoosting_ROC.png", "../models/model_4_pipeline.pkl"),
+    ("Model 5: Extra Trees Forest", "../src/ExtraTrees_Forest_RP.py", "ExtraTreesForest_ROC.png", "../models/model_5_pipeline.pkl"),
+    ("Model 6: Hist Gradient Boosting", "../src/Hist_Gradient_Boosting_RP.py", "HistGradientBoosting_ROC.png", "../models/model_6_pipeline.pkl"),
+    ("Model 7: Cat Boost", "../src/CatBoost_RP.py", "CatBoost_ROC.png", "../models/model_7_pipeline.pkl"),
 ]
 
 # Initialize session state so results stay visible on screen
