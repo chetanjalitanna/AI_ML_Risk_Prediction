@@ -13,9 +13,12 @@ from sklearn.pipeline import Pipeline
 
 import matplotlib.pyplot as plt
 import joblib
+from pathlib import Path
 
 def importdata():
-    df=pd.read_excel("../data/project_management_synthetic.xlsx")
+    file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+    df=pd.read_excel(file_path)
+    #df=pd.read_excel("../data/project_management_synthetic.xlsx")
     #print("Dataset Length: ", len(df))
     #print("Dataset Shape: ", df.shape)
     #print("Dataset Head: \n",df.head())
@@ -214,7 +217,9 @@ if __name__ == "__main__":
     cal_accuracy(y_test,y_pred_entropy)
 
     #Save the best tuned Decision Tree pipeline for Dashboard live Prediction
-    joblib.dump(clf_entropy, "../models/model_2_pipeline.pkl")
+    pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_2_pipeline.pkl" 
+    joblib.dump(clf_entropy,pkl_file_path)
+    #joblib.dump(clf_entropy, "../models/model_2_pipeline.pkl")
 
                     
     #print(X.columns)
@@ -270,7 +275,9 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Decision Tree ROC Curve")
 plt.legend()
-plt.savefig("../docs/DecisionTree_ROC.png",bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "DecisionTree_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+#plt.savefig("../docs/DecisionTree_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 
