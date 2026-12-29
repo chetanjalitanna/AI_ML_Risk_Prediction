@@ -12,11 +12,13 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 import matplotlib.pyplot as plt
 import joblib
+from pathlib import Path
 
 
 #Import Dataset
-
-df=pd.read_excel("../data/project_management_synthetic.xlsx")
+file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+df=pd.read_excel(file_path)
+#df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
 
