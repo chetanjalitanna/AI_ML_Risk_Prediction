@@ -11,10 +11,12 @@ from sklearn.model_selection import train_test_split, RandomizedSearchCV, Strati
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, precision_score, recall_score, f1_score, roc_curve, roc_auc_score
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
+from pathlib import Path
 
 
 #Import Dataset
-
+file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+df=pd.read_excel(file_path)
 df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
@@ -154,7 +156,9 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #pipeline.fit(X_train,y_train)
 
 #Save the entire trained Pipeline
-joblib.dump(best_pipeline,"../models/model_5_pipeline.pkl")
+pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_5_pipeline.pkl" 
+joblib.dump(best_pipeline,pkl_file_path)
+#joblib.dump(best_pipeline,"../models/model_5_pipeline.pkl")
 
 #Make Predictions
 y_pred = best_pipeline.predict(X_test)
@@ -194,7 +198,9 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Extra Trees Forest ROC Curve")
 plt.legend()
-plt.savefig("../docs/ExtraTreesForest_ROC.png",bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "ExtraTreesForest_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+#plt.savefig("../docs/ExtraTreesForest_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 
