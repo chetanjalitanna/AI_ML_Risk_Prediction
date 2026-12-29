@@ -13,10 +13,12 @@ from sklearn.pipeline import Pipeline
 
 import matplotlib.pyplot as plt
 import joblib
+from pathlib import Path
 
 #Import Dataset
-
-df=pd.read_excel("../data/project_management_synthetic.xlsx")
+file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+df=pd.read_excel(file_path)
+#df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
 
@@ -154,7 +156,9 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #pipeline.fit(X_train,y_train)
 
 #Save the entire trained Pipeline (includes Scaler + encoder +model)
-joblib.dump(best_pipeline,"../models/model_4_pipeline.pkl")
+pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_4_pipeline.pkl" 
+joblib.dump(best_pipeline,pkl_file_path)
+#joblib.dump(best_pipeline,"../models/model_4_pipeline.pkl")
 
 #Make Predictions and Evaluate
 y_pred=best_pipeline.predict(X_test)
@@ -194,7 +198,9 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Gradient Boosting ROC Curve")
 plt.legend()
-plt.savefig("../docs/GradientBoosting_ROC.png",bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "GradientBoosting_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+#plt.savefig("../docs/GradientBoosting_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 
