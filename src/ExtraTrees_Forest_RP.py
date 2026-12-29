@@ -194,7 +194,7 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Extra Trees Forest ROC Curve")
 plt.legend()
-plt.savefig("ExtraTreesForest_ROC.png",bbox_inches="tight", dpi=150)
+plt.savefig("../docs/ExtraTreesForest_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 

@@ -270,7 +270,7 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Decision Tree ROC Curve")
 plt.legend()
-plt.savefig("DecisionTree_ROC.png",bbox_inches="tight", dpi=150)
+plt.savefig("../docs/DecisionTree_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 

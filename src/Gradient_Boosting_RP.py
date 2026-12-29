@@ -194,7 +194,7 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Gradient Boosting ROC Curve")
 plt.legend()
-plt.savefig("GradientBoosting_ROC.png",bbox_inches="tight", dpi=150)
+plt.savefig("../docs/GradientBoosting_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 

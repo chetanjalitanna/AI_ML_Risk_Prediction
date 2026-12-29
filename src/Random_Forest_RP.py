@@ -226,7 +226,7 @@ plt.plot([0,1], linestyle="--")
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Random Forest ROC Curve")
-plt.savefig("RandomForest_ROC.png", bbox_inches="tight", dpi=150)
+plt.savefig("../docs/RandomForest_ROC.png", bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 
