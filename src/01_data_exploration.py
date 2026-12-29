@@ -193,7 +193,9 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #pipeline.fit(X_train,y_train)
 
 #Save the entire trained Pipeline (includes Scaler + encoder +model)
-joblib.dump(best_pipeline,"../models/model_1_pipeline.pkl")
+pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_1_pipeline.pkl" 
+joblib.dump(best_pipeline,pkl_file_path)
+#joblib.dump(best_pipeline,"models/model_1_pipeline.pkl")
 
 #Make Predictions and Evaluate
 y_pred=best_pipeline.predict(X_test)
