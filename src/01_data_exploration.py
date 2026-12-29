@@ -237,7 +237,9 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Logistic Regression ROC Curve")
 plt.legend()
-plt.savefig("../docs/LogisticRegression_ROC.png",bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "LogisticRegression_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+#plt.savefig("../docs/LogisticRegression_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
   
