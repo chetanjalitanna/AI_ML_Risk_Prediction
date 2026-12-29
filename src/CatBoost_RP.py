@@ -16,11 +16,13 @@ import joblib
 import matplotlib.pyplot as plt
 
 import warnings
+from pathlib import Path
 warnings.filterwarnings('ignore')
 
 #Import Dataset
-
-df=pd.read_excel("../data/project_management_synthetic.xlsx")
+file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+df=pd.read_excel(file_path)
+#df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
 
@@ -157,7 +159,9 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #pipeline.fit(X_train,y_train)
 
 #Save the entire trained Pipeline (includes Scaler + encoder +model)
-joblib.dump(best_pipeline,"../models/model_7_pipeline.pkl")
+pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_7_pipeline.pkl" 
+joblib.dump(best_pipeline,pkl_file_path)
+#joblib.dump(best_pipeline,"../models/model_7_pipeline.pkl")
 
 #Make Predictions and Evaluate
 y_pred = best_pipeline.predict(X_test).ravel()
@@ -197,6 +201,8 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Cat Boost ROC Curve")
 plt.legend()
-plt.savefig("../docs/CatBoost_ROC.png",bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "CatBoost_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+#plt.savefig("../docs/CatBoost_ROC.png",bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
