@@ -13,13 +13,15 @@ from sklearn.preprocessing import OneHotEncoder #LabelEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
-import seaborn as sns
+#import seaborn as sns
+from pathlib import Path
 
 warnings.filterwarnings('ignore')
 
 #Import Dataset
-
-df=pd.read_excel("../data/project_management_synthetic.xlsx")
+file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
+df=pd.read_excel(file_path)
+#df=pd.read_excel("../data/project_management_synthetic.xlsx")
 
 print("head")
 print(df.head())
@@ -162,7 +164,9 @@ print(f"Best CV ROC-AUC: {random_search.cv_results_['mean_test_roc_auc'][best_id
 #joblib.dump(pipeline, "model_3_pipeline.pkl")
 
 #Save the entire trained Pipeline (includes Scaler + encoder +model)
-joblib.dump(best_pipeline,"../models/model_3_pipeline.pkl")
+pkl_file_path = Path(__file__).resolve().parent.parent / "models" / "model_3_pipeline.pkl" 
+joblib.dump(best_pipeline,pkl_file_path)
+#joblib.dump(best_pipeline,"../models/model_3_pipeline.pkl")
 
 #Making predictions and evaluating
 y_pred = best_pipeline.predict(X_test)
@@ -226,7 +230,10 @@ plt.plot([0,1], linestyle="--")
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("Random Forest ROC Curve")
-plt.savefig("../docs/RandomForest_ROC.png", bbox_inches="tight", dpi=150)
+ROC_file_path = Path(__file__).resolve().parent.parent / "docs" / "RandomForest_ROC.png" 
+plt.savefig(ROC_file_path,bbox_inches="tight", dpi=150)
+
+#plt.savefig("../docs/RandomForest_ROC.png", bbox_inches="tight", dpi=150)
 plt.close()
 #plt.show()
 
