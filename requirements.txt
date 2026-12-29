@@ -3,3 +3,4 @@ scikit-learn
 CatBoost
 pandas
 matplotlib
+openpyxl
