@@ -17,7 +17,7 @@ from pathlib import Path
 #Import Dataset
 file_path = Path(__file__).resolve().parent.parent / "data" / "project_management_synthetic.xlsx"
 df=pd.read_excel(file_path)
-df=pd.read_excel("../data/project_management_synthetic.xlsx")
+#df=pd.read_excel("../data/project_management_synthetic.xlsx")
 print("head")
 print(df.head())
 
