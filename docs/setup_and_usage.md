@@ -1,0 +1,1 @@
+Gives step-by-step instructions to clone the repo, install dependencies (pip install -r requirements.txt), train/serialize models, and run the Streamlit dashboard locally (py -m streamlit run dashboard.py) or via your live cloud link.

@@ -1,4 +1,3 @@
-
 Input Features (5 Pre-Outcome Predictors)
 
 To prevent target leakage, post-outcome fields (actual_duration_days, percent_project_progress) and identifiers (project_id) are strictly excluded. Models predict the binary target high_risk_flag (0 = Low Risk, 1 = High Risk) using five pre-outcome project features:

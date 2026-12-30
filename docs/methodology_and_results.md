@@ -1,0 +1,1 @@
+Documents your leak-free Scikit-Learn workflow (75%:25% stratified split, ColumnTransformer + Pipeline, Stratified 5-Fold Cross-Validation, RandomizedSearchCV optimizing F1-Score) and summarizes the post-tuning unseen test results across all 7 classifiers (CatBoost leading at 84% Accuracy, 0.93 Precision, 0.88 F1-Score, 0.84 ROC-AUC).
